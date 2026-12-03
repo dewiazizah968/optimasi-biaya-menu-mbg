@@ -1,0 +1,10 @@
+﻿Pemeriksaan,Nilai,Hasil
+Kelayakan primal: x >= 0,0.000e+00,LULUS
+Kelayakan primal: kendala <= (slack minimum),-1.066e-14,LULUS
+Kelayakan primal: kendala >= (surplus minimum),-2.720e-15,LULUS
+Kelayakan dual: y(<=) <= 0 (nilai y maksimum),-0.000e+00,LULUS
+Kelayakan dual: y(>=) >= 0 (nilai y minimum),0.000e+00,LULUS
+Kelayakan dual: reduced cost c - A'y >= 0 (minimum),-1.157e-09,LULUS
+Complementary slackness: maks |y_i x slack_i|,1.177e-11,LULUS
+Complementary slackness: maks |rc_j x x_j|,4.000e-08,LULUS
+Dualitas kuat: |Z primal - Z dual|,7.330e-08,LULUS
