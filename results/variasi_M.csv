@@ -1,0 +1,7 @@
+﻿M,Status,Iterasi,Z (Rp/porsi),|dZ| vs HiGHS,maks |dx|,maks |dy|
+10,"tak_layak (artifisial > 0, M terlalu kecil)",7,2285.00125,3.909e+03,6.000e+01,4.316e+03
+100,"tak_layak (artifisial > 0, M terlalu kecil)",22,4065.089738,2.129e+03,6.000e+01,4.226e+03
+1000,"tak_layak (artifisial > 0, M terlalu kecil)",26,5135.866372,1.058e+03,6.000e+01,3.326e+03
+1e+06,optimal,33,6194.065808,2.638e-11,1.720e-12,7.234e-08
+1e+09,optimal,33,6194.065808,2.638e-11,1.720e-12,3.077e-05
+1e+12,optimal,33,6194.065808,2.638e-11,1.720e-12,2.651e-02
