@@ -1,0 +1,7 @@
+Nama File,Isi File,Dimensi,Satuan
+vektor_biaya.csv,Koefisien biaya setiap bahan pangan (c_j),29 baris (x1-x29),Rp per gram berat bersih
+matriks_gizi.csv,"Matriks kandungan energi, protein, lemak, dan karbohidrat (A)","4 x 29 (baris: energi, protein, lemak, karbohidrat)",kkal/g atau g/g berat bersih
+batas_gizi.csv,Batas bawah dan batas atas kebutuhan zat gizi,"4 baris (energi, protein, lemak, karbohidrat)",kkal atau g per porsi
+matriks_kelompok.csv,Matriks kelompok pangan berdasarkan variabel keputusan (G),7 x 29 (baris: 7 kelompok pangan),SP per gram berat bersih (1 / berat 1 SP)
+batas_sp.csv,Batas bawah dan batas atas Satuan Penukar (SP),7 baris (7 kelompok pangan),SP per porsi
+parameter_model_mbg.npz,Gabungan seluruh parameter model optimasi dalam format NPZ,"c(29), A(4x29), L_gizi(4), U_gizi(4), G(7x29), L_SP(7), U_SP(7)",lihat masing-masing file
