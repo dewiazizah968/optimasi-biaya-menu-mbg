@@ -24,7 +24,7 @@ optimasi-biaya-menu-mbg/
 ├── figures/          # EDA and analysis figures
 ├── results/          # solver outputs (CSV)
 ├── src/
-│   ├── data_model.py # read Excel data, build the LP constraints
+│   ├── data_model.py # read model parameters (data/processed or Excel), build the LP constraints
 │   ├── solver.py     # Big-M and Two-Phase simplex, implemented from scratch
 │   ├── validasi.py   # HiGHS reference solution, feasibility and optimality checks
 │   └── main.py       # entry point: runs everything and writes results/ and figures/
@@ -51,9 +51,11 @@ The notebooks run in VS Code, Jupyter, or Google Colab. Data paths in the notebo
 
 ## Running the solver
 ```bash
-python src/main.py                # default: M = 1e6
-python src/main.py --M 1e9        # try another Big-M value
+python src/main.py                      # default: reads data/processed/, M = 1e6
+python src/main.py --M 1e9              # try another Big-M value
+python src/main.py --sumber excel       # read the Excel file directly instead
 ```
+By default the solver reads the parameters produced by `notebooks/02_preprocessing.ipynb` (`data/processed/`) and checks them against the raw Excel file before solving.
 Outputs: `results/*.csv` (method comparison, optimal menu, shadow prices, optimality checks, effect of M, iteration logs) and `figures/grafik_konvergensi.png`.
 
 ## Team workflow
@@ -62,9 +64,9 @@ Outputs: `results/*.csv` (method comparison, optimal menu, shadow prices, optima
 - Never commit tokens, passwords, or PDF/DOCX files.
 
 ## Status
-- [ ] Stage 1 — Problem selection, dataset, and mathematical model
-- [ ] EDA (`01_eda.ipynb`)
-- [ ] Preprocessing (`02_preprocessing.ipynb`)
-- [ ] Solver implementation and validation
+- [x] Stage 1 — Problem selection, dataset, and mathematical model
+- [x] EDA (`01_eda.ipynb`)
+- [x] Preprocessing (`02_preprocessing.ipynb`)
+- [x] Solver implementation and validation
 - [ ] Sensitivity analysis and visualization
 - [ ] Report and slides

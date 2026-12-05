@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Data dan model: membaca data dari Excel dan membentuk kendala (<=, >=) model LP diet MBG.
+"""Data dan model: membaca data dari data/processed/ (keluaran preprocessing) atau langsung dari Excel dan membentuk kendala (<=, >=) model LP diet MBG.
 
 Model:
     min  Z = sum_j c_j x_j
@@ -7,6 +7,8 @@ Model:
          Smin_k <= sum_{j in J_k} x_j / g_j <= Smax_k (7 kelompok pangan)
          x_j >= 0                                      (29 bahan, gram berat bersih)
 """
+import os
+
 import numpy as np
 import openpyxl
 
@@ -48,6 +50,37 @@ def baca_data(path_excel):
             batas_sp[r[0]] = (float(r[7]), float(r[8]))
     assert set(batas_sp) == set(daftar_kel), "Batas SP kelompok tidak lengkap"
     return dict(nama=nama, kelompok=kelompok, g=g, a=a, c=c, L=L, U=U,
+                daftar_kel=daftar_kel, batas_sp=batas_sp)
+
+def baca_data_processed(folder):
+    """Membaca parameter model dari folder data/processed/ (keluaran 02_preprocessing.ipynb).
+
+    Mengembalikan dict dengan kunci yang sama seperti baca_data(), sehingga bangun_model()
+    dapat dipakai tanpa perubahan. Berat 1 SP (g) dipulihkan dari matriks kelompok G
+    (elemen tak nol = 1/g), nama bahan dari vektor_biaya.csv, urutan kelompok dari batas_sp.csv.
+    """
+    import csv
+    p = np.load(os.path.join(folder, "parameter_model_mbg.npz"))
+    c, a, G = p["c"], p["A"], p["G"]
+    n = len(c)
+    assert a.shape == (4, n) and G.shape[1] == n, "Dimensi parameter tidak sesuai"
+
+    with open(os.path.join(folder, "vektor_biaya.csv"), encoding="utf-8-sig") as f:
+        nama = [r["Bahan pangan"] for r in csv.DictReader(f)]
+    with open(os.path.join(folder, "batas_sp.csv"), encoding="utf-8-sig") as f:
+        baris_sp = list(csv.DictReader(f))
+    daftar_kel = [r["Kelompok pangan"] for r in baris_sp]
+    batas_sp = {r["Kelompok pangan"]: (float(r["Batas bawah SP"]), float(r["Batas atas SP"]))
+                for r in baris_sp}
+    assert len(nama) == n and len(daftar_kel) == G.shape[0], "Ukuran file tidak konsisten"
+
+    # Setiap bahan tepat satu kelompok: kolom G punya satu elemen tak nol = 1/g
+    assert np.all((G != 0).sum(axis=0) == 1), "Tiap bahan harus berada di tepat satu kelompok"
+    idx_kel = np.argmax(G != 0, axis=0)
+    kelompok = [daftar_kel[k] for k in idx_kel]
+    g = 1.0 / G[idx_kel, np.arange(n)]
+    return dict(nama=nama, kelompok=kelompok, g=g, a=a, c=c,
+                L=p["L_gizi"].astype(float), U=p["U_gizi"].astype(float),
                 daftar_kel=daftar_kel, batas_sp=batas_sp)
 
 def bangun_model(d, batas_sp=None):
