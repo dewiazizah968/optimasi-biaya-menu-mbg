@@ -6,7 +6,12 @@ pemeriksaan optimalitas, variasi M, grafik konvergensi).
 
 Pemakaian (dari root repo):
     python src/main.py
-    python src/main.py --M 1e6 --excel "data/raw/Data MBG_SD 4-6_FINAL.xlsx"
+    python src/main.py --M 1e6
+    python src/main.py --sumber excel --excel "data/raw/Data MBG_SD 4-6_FINAL.xlsx"
+
+Sumber data (--sumber): "processed" (default bila data/processed/ ada) membaca keluaran
+preprocessing; "excel" membaca langsung dari file Excel. Bila keduanya ada, parameter
+processed dibandingkan dengan Excel sebagai pemeriksaan konsistensi.
 
 Keluaran: results/*.csv dan figures/grafik_konvergensi.png
 """
@@ -17,7 +22,7 @@ import time
 
 import numpy as np
 
-from data_model import NUTRISI, SATUAN_NUTRISI, baca_data, bangun_model
+from data_model import NUTRISI, SATUAN_NUTRISI, baca_data, baca_data_processed, bangun_model
 from solver import simpleks_bigM, simpleks_dua_fase
 from validasi import solusi_highs, verifikasi
 
@@ -48,6 +53,11 @@ def main():
     ap = argparse.ArgumentParser()
     folder = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # root repo (src/ satu tingkat di bawahnya)
     ap.add_argument("--excel", default=cari_excel(folder))
+    ap.add_argument("--processed", default=os.path.join(folder, "data", "processed"),
+                    help="folder keluaran preprocessing")
+    ada_proc = os.path.exists(os.path.join(folder, "data", "processed", "parameter_model_mbg.npz"))
+    ap.add_argument("--sumber", choices=["processed", "excel"],
+                    default="processed" if ada_proc else "excel")
     ap.add_argument("--M", type=float, default=1e6)
     ap.add_argument("--out", default=os.path.join(folder, "results"), help="folder keluaran CSV")
     ap.add_argument("--fig", default=os.path.join(folder, "figures"), help="folder keluaran gambar")
@@ -55,7 +65,19 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     os.makedirs(args.fig, exist_ok=True)
 
-    d = baca_data(args.excel)
+    if args.sumber == "processed":
+        d = baca_data_processed(args.processed)
+        print(f"Sumber data: {args.processed}")
+        if os.path.exists(args.excel):          # pemeriksaan konsistensi processed vs Excel
+            e = baca_data(args.excel)
+            cocok = (np.allclose(d["c"], e["c"]) and np.allclose(d["a"], e["a"])
+                     and np.allclose(d["g"], e["g"]) and d["nama"] == e["nama"]
+                     and np.allclose(d["L"], e["L"]) and np.allclose(d["U"], e["U"])
+                     and all(np.allclose(d["batas_sp"][k], e["batas_sp"][k]) for k in e["daftar_kel"]))
+            print("Konsistensi processed vs Excel:", "SESUAI" if cocok else "TIDAK SESUAI - jalankan ulang preprocessing")
+    else:
+        d = baca_data(args.excel)
+        print(f"Sumber data: {args.excel}")
     model = bangun_model(d)
     nama = d["nama"]
     print("=" * 78)
@@ -188,7 +210,6 @@ def main():
     except ImportError:
         print("matplotlib tidak ditemukan: grafik dilewati.")
     print(f"Semua keluaran ada di folder: {args.out}")
-
 
 if __name__ == "__main__":
     main()
