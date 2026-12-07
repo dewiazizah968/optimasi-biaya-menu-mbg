@@ -1,0 +1,23 @@
+﻿Kendala,Jenis,RHS awal,Batas bawah RHS,Batas atas RHS,Slack/surplus,Aktif,Verifikasi HiGHS
+Energi <= 683,<=,683.0,598.82574625,inf,84.17425375,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+Protein <= 18.4,<=,18.4,17.44254993,18.63726078,0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Lemak <= 22.8,<=,22.8,19.5,inf,3.3,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+Karbohidrat <= 101.5,<=,101.5,87.0,inf,14.5,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+SP Sumber karbohidrat <= 1.75,<=,1.75,1.6826835,inf,0.0673165,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+SP Protein hewani <= 1,<=,1.0,0.6,inf,0.4,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+SP Protein nabati <= 1.05,<=,1.0499999999999998,0.5,inf,0.55,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+SP Sayur <= 1.05,<=,1.0499999999999998,0.5,inf,0.55,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+SP Buah <= 1.4,<=,1.4,1.0,inf,0.4,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+SP Sumber lemak <= 1.75,<=,1.75,1.59713797,2.07760783,0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+SP Susu <= 0.625,<=,0.625,0.3,inf,0.325,Tidak,Dalam rentang=LULUS; Di bawah batas=LULUS
+Energi >= 585,>=,585.0,-inf,598.82574625,13.82574625,Tidak,Dalam rentang=LULUS; Di atas batas=LULUS
+Protein >= 15.8,>=,15.8,-inf,18.4,2.6,Tidak,Dalam rentang=LULUS; Di atas batas=LULUS
+Lemak >= 19.5,>=,19.5,17.90621416,20.26431016,0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Karbohidrat >= 87,>=,87.0,83.81399286,89.59784294,-0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+SP Sumber karbohidrat >= 1.2,>=,1.2,-inf,1.6826835,0.4826835,Tidak,Dalam rentang=LULUS; Di atas batas=LULUS
+SP Protein hewani >= 0.6,>=,0.6,0.56095358,0.75756923,-0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+SP Protein nabati >= 0.5,>=,0.5,0.47467256,0.6022072,-0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+SP Sayur >= 0.5,>=,0.5,0.42157485,1.05,0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+SP Buah >= 1,>=,1.0,0.78348254,1.4,-0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+SP Sumber lemak >= 1,>=,1.0,-inf,1.75,0.75,Tidak,Dalam rentang=LULUS; Di atas batas=LULUS
+SP Susu >= 0.3,>=,0.3,0.25174709,0.4947214,0.0,Ya,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
