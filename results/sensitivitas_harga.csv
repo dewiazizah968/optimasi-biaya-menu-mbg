@@ -1,0 +1,30 @@
+﻿Bahan,Harga awal (Rp/g),Batas bawah (Rp/g),Batas atas (Rp/g),Jumlah optimal (g),Verifikasi HiGHS
+Nasi,7.5,0.0,8.39424746,168.2683502690436,Dalam rentang=LULUS; Di atas batas=LULUS
+Kentang,17.83508888888889,0.54415955,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Mie kering,30.4,8.43950083,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Roti putih,37.0,2.73998097,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Ubi,8.814814814814815,8.17319431,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Telur,26.974509090909088,16.1568574,27.48881757,10.498987325489752,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Daging ayam,60.621675,59.91450084,77.58076309,16.36437285418926,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Daging sapi,130.0,35.77602586,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Ikan segar,48.57125,4.65241159,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Tempe,15.0,0.0,15.19346422,24.999999999999968,Dalam rentang=LULUS; Di atas batas=LULUS
+Tahu,8.667,3.87897955,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Oncom,35.0,34.75816973,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Kol,15.625,11.84003417,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Kangkung,8.512,8.46694302,12.48596725,40.070368164220554,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Sawi,12.135199999999998,9.80091102,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Wortel,16.200000000000003,14.55434647,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Kacang panjang,26.4,9.70754401,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Buncis,29.48,10.63558661,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Bayam,12.616,8.64203275,12.66105698,9.929631835779446,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Labu siam,18.974999999999998,13.70352902,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Pisang,22.110000000000003,7.90546265,35.9935927,49.99999999999997,Dalam rentang=LULUS; Di bawah batas=LULUS; Di atas batas=LULUS
+Jeruk,36.51136363636363,8.74981213,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Semangka,25.52361111111111,5.6703948,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Melon,24.955263157894738,6.06486424,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Pepaya,15.702272727272728,9.39154877,inf,0.0,Dalam rentang=LULUS; Di bawah batas=LULUS
+Minyak,21.143,0.0,71.31976793,8.75,Dalam rentang=LULUS; Di atas batas=LULUS
+Santan,60.0,0.0,inf,0.0,Dalam rentang=LULUS
+Mentega,23.167,0.0,inf,0.0,Dalam rentang=LULUS
+Susu,25.416,3.78663883,inf,60.0,Dalam rentang=LULUS; Di bawah batas=LULUS
