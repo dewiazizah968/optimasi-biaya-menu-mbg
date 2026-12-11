@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""ANALISIS SENSITIVITAS MODEL OPTIMASI MENU MBG
+"""Analisis sensitivitas model optimasi menu MBG
 
-ALUR KERJA PROGRAM
+Alur kerja program
 1. Membaca data hasil preprocessing dan membangun model program linear.
 2. Menjalankan Simpleks Dua Fase untuk memperoleh solusi serta basis optimal.
 3. Mengambil informasi reduced cost dan kolom-kolom tabel akhir untuk menghitung rentang perubahan harga bahan.
@@ -9,7 +9,7 @@ ALUR KERJA PROGRAM
 5. Memeriksa hasil analisis dengan menyelesaikan ulang model pada beberapa titik uji menggunakan HiGHS.
 6. Menyimpan hasil sensitivitas harga dan RHS ke dalam dua file CSV.
 
-CATATAN
+Catatan
 - Solusi optimal dan basis tidak dihitung ulang secara manual; keduanya diambil dari keluaran Simpleks Dua Fase.
 - Perhitungan tambahan hanya dilakukan untuk memperoleh rentang sensitivitas.
 - Analisis harga dilakukan untuk semua bahan pangan.
@@ -30,7 +30,6 @@ BAHAN_DIPILIH = None
 
 # Toleransi numerik untuk mengabaikan nilai yang sangat dekat dengan nol
 TOL = 1e-8
-
 
 def tulis_csv(path, header, rows):
     """Menyimpan header dan baris hasil analisis ke file CSV."""
@@ -152,7 +151,6 @@ def titik_uji(bawah, atas, nilai_awal):
         luar.append(("Di atas batas", nilai_atas))
     return dalam[0], luar
 
-
 def verifikasi_harga(model, data, hasil, j, harga_awal, batas_bawah, batas_atas):
     """Memeriksa rentang harga dengan membandingkan prediksi basis dan HiGHS."""
     x0 = hasil["x"]
@@ -231,7 +229,6 @@ def verifikasi_rhs(model, data, hasil, kendala, idx, rhs_awal, bawah, atas, arah
         berubah = (not h.success) or (h.success and not np.allclose(h.x, x0, rtol=1e-6, atol=1e-5))
         hasil_cek.append((posisi, nilai, "LULUS" if berubah else "PERLU DICEK"))
     return hasil_cek
-
 
 def main():
     """Mengatur seluruh proses analisis dan menyimpan hasil akhirnya."""
