@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Data dan model: membaca data dari data/processed/ (keluaran preprocessing) atau langsung dari Excel dan membentuk kendala (<=, >=) model LP diet MBG.
+"""Membaca data dan membentuk kendala model LP untuk menu MBG.
 
 Model:
     min  Z = sum_j c_j x_j
@@ -8,6 +8,7 @@ Model:
          x_j >= 0                                      (29 bahan, gram berat bersih)
 """
 import os
+import csv
 
 import numpy as np
 import openpyxl
@@ -59,7 +60,6 @@ def baca_data_processed(folder):
     dapat dipakai tanpa perubahan. Berat 1 SP (g) dipulihkan dari matriks kelompok G
     (elemen tak nol = 1/g), nama bahan dari vektor_biaya.csv, urutan kelompok dari batas_sp.csv.
     """
-    import csv
     p = np.load(os.path.join(folder, "parameter_model_mbg.npz"))
     c, a, G = p["c"], p["A"], p["G"]
     n = len(c)
