@@ -7,6 +7,13 @@ This project designs a single school lunch portion for grade 4–6 students in S
 
 It is solved with the **Big-M and Two-Phase simplex methods implemented from scratch** (`src/solver.py`), validated against HiGHS (`scipy.optimize.linprog`), and analyzed through **duality (shadow prices)**, **price and right-hand-side ranging**, and **policy scenarios**.
 
+## Deliverables
+| Item | Link |
+|---|---|
+| Video presentation | [Google Drive](https://drive.google.com/file/d/1PaA5aCo9dTWvWjIs9eM-QBMJcHAAS2Jk/view?usp=drivesdk) |
+| Slides | [Google Drive](https://drive.google.com/file/d/1HwdJD5kWgzFcST9jhdkwkWYsRcAbJPaj/view?usp=drive_link) |
+| Report | [Google Drive](https://drive.google.com/file/d/1Ete9wrgI7VsMvPWlP9XrEC2PDVnzlZkU/view?usp=drive_link) |
+
 ## Key results
 | Item | Result |
 |---|---|
@@ -104,4 +111,4 @@ By default the solver reads the parameters from `data/processed/` and checks the
 - [x] Preprocessing (`02_preprocessing.ipynb`)
 - [x] Solver implementation and validation
 - [x] Sensitivity analysis and scenarios
-- [ ] Report and slides
+- [x] Report and slides
